@@ -59,7 +59,7 @@ public class NonExpiringTraderRewardsServer(
         mailHistoryReader = new();
 
         // 3 years
-        long storageTime = 60 * 60 * 24 * 365 * 3;
+        long storageTime = 60 * 60 * 24 * 365 * 15;
 
         foreach (var profile in saveServer.GetProfiles().Values)
         {
