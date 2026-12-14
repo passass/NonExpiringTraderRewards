@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="NonExpiringTraderRewardsClient/NonExpiringTraderRewardsClient.csproj" />
+  <Project Path="NonExpiringTraderRewardsServer/NonExpiringTraderRewardsServer.csproj" />
+</Solution>
