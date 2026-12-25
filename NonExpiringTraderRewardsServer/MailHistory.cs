@@ -1,11 +1,5 @@
-﻿using System.Net;
-using FikaServer.Models.Fika.SendItem;
-using SPTarkov.Server.Core.Extensions;
-using SPTarkov.Server.Core.Models.Common;
-using SPTarkov.Server.Core.Models.Eft.Common.Tables;
+﻿using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Profile;
-using SPTarkov.Server.Core.Models.Spt.Tables;
-using SPTarkov.Server.Core.Servers;
 
 namespace NonExpiringTraderRewardsServer;
 

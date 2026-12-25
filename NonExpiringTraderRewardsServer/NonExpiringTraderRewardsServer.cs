@@ -1,23 +1,10 @@
-﻿using System.Reflection;
-using FikaServer.Models.Fika.SendItem;
-using FikaServer.Models.Fika.WebSocket.Notifications;
-using FikaServer.WebSockets;
-using Spectre.Console;
-using SPTarkov.Common.Models.Logging;
+﻿using SPTarkov.Common.Models.Logging;
 using SPTarkov.DI.Annotations;
-using SPTarkov.Reflection.Patching;
 using SPTarkov.Server.Core.DI;
-using SPTarkov.Server.Core.Helpers.Items;
-using SPTarkov.Server.Core.Helpers.Server;
-using SPTarkov.Server.Core.Models.Common;
-using SPTarkov.Server.Core.Models.Eft.ItemEvent;
-using SPTarkov.Server.Core.Models.Eft.Ws;
 using SPTarkov.Server.Core.Models.Spt.Mod;
-using SPTarkov.Server.Core.Routers;
 using SPTarkov.Server.Core.Servers;
-using SPTarkov.Server.Core.Utils;
-using Path = System.IO.Path;
-using Range = SemanticVersioning.Range;
+using SemVerVersion = SemanticVersioning.Version;
+using SemVerRange = SemanticVersioning.Range;
 
 namespace NonExpiringTraderRewardsServer;
 
@@ -27,13 +14,11 @@ public record ModMetadata : IModMetadata
     public string Name { get; init; } = "Non Expiring Trader Rewards Server";
     public string Author { get; init; } = "Passass";
     public List<string>? Contributors { get; init; } = [];
-    public SemanticVersioning.Version Version { get; init; } = new(typeof(ModMetadata).Assembly.GetName().Version?.ToString(3));
-    public Range SptVersion { get; init; } = new("~4.1.6");
+    public SemVerVersion Version { get; init; } = new(typeof(ModMetadata).Assembly.GetName().Version?.ToString(3));
+    public SemVerRange SptVersion { get; init; } = new("~5.0.0-0");
     public string? Url { get; init; } = "";
     public List<string>? Incompatibilities { get; init; }
-    public Dictionary<string, Range>? ModDependencies { get; init; } = new()
-    {
-    };
+    public Dictionary<string, SemVerRange>? ModDependencies { get; init; }
     public bool? IsBundleMod { get; init; } = false;
     public string License { get; init; } = "MIT";
     public bool HasPrepatcher { get; init; } = false;

@@ -3,19 +3,19 @@ using System.Reflection;
 using BepInEx;
 using BepInEx.Logging;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using TMPro;
 using EFT.UI.Chat;
+using BepInEx.Unity.IL2CPP;
 
 namespace NonExpiringTraderRewardsClient
 {
-    [BepInPlugin("com.passass.nonexpiringtraderrewardsclient", "NonExpiringTraderRewardsClient", "1.0.0")]
+    [BepInPlugin("com.passass.nonexpiringtraderrewardsclient", "NonExpiringTraderRewardsClient", "2.0.0")]
     [BepInDependency("com.SPT.core", BepInDependency.DependencyFlags.SoftDependency)]
-    public class Plugin : BaseUnityPlugin
+    public class Plugin : BasePlugin
     {
         public static Plugin Instance;
-        public static ManualLogSource Log => Instance.Logger;
-        private void Awake()
+        public override void Load()
         {
             Instance = this;
             var patcher = new AttachmentMessageViewTimeToGetPatch();
@@ -31,10 +31,10 @@ namespace NonExpiringTraderRewardsClient
         }
 
         [PatchPostfix]
-        public static void PatchPostfix(TextMeshProUGUI ____timeToGetLabel)
+        public static void PatchPostfix(AttachmentMessageView __instance)
         {
-            if (____timeToGetLabel is null) return;
-            ____timeToGetLabel.gameObject.SetActive(false);
+            if (__instance._timeToGetLabel is null) return;
+            __instance._timeToGetLabel.gameObject.SetActive(false);
 
         }
     }

@@ -6,28 +6,46 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <OutputType>Library</OutputType>
-    <Version>1.0.0</Version>
+    <Version>2.0.0</Version>
     <PathMap>$(MSBuildProjectDirectory)=NonExpiringTraderRewardsServer</PathMap>
     <!-- The two lines below will set the output path for the binaries -->
     <AssemblyName>NonExpiringTraderRewardsServer</AssemblyName>
 
-	<TarkovDir>E:\EscapeFromTarkov\</TarkovDir>
+	<TarkovDir>E:\EFT_1_3_5_1\</TarkovDir>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Package|AnyCPU'">
     <DefineConstants>$(DefineConstants);RELEASE</DefineConstants>
   </PropertyGroup>
 
+    <ItemGroup>
+		<Reference Include="SPTarkov.Server.Core">
+			<HintPath>$(TarkovDir)SPT_Runtime\SPTarkov.Server.Core.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="SPTarkov.Server.Web">
+			<HintPath>$(TarkovDir)SPT_Runtime\SPTarkov.Server.Web.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="SPTarkov.DI">
+			<HintPath>$(TarkovDir)SPT_Runtime\SPTarkov.DI.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="SPTarkov.Common">
+			<HintPath>$(TarkovDir)SPT_Runtime\SPTarkov.Common.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+
+		<Reference Include="Spectre.Console.Ansi">
+			<HintPath>$(TarkovDir)SPT_Runtime\Spectre.Console.Ansi.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="SemanticVersioning">
+			<HintPath>$(TarkovDir)SPT_Runtime\SemanticVersioning.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+    </ItemGroup>
+
   <ItemGroup>
-    <PackageReference Include="SPTarkov.Common" Version="4.1.2" />
-    <PackageReference Include="SPTarkov.DI" Version="4.1.2" />
-    <PackageReference Include="SPTarkov.Reflection" Version="4.1.2" />
-    <PackageReference Include="SPTarkov.Server.Core" Version="4.1.2" />
-  </ItemGroup>
-  
-  <ItemGroup>
-    <Reference Include="FikaServer">
-      <HintPath>$(TarkovDir)SPT_Runtime\user\mods\fika-server\FikaServer.dll</HintPath>
-    </Reference>
   </ItemGroup>
 </Project>
