@@ -10,7 +10,7 @@ namespace NonExpiringTraderRewardsServer;
 
 public record ModMetadata : IModMetadata
 {
-    public string ModGuid { get; init; } = "com.passass.nonexpiringtraderrewardsserver";
+    public string ModGuid { get; init; } = "com.passass.nonexpiringtraderrewards";
     public string Name { get; init; } = "Non Expiring Trader Rewards Server";
     public string Author { get; init; } = "Passass";
     public List<string>? Contributors { get; init; } = [];

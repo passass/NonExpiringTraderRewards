@@ -10,7 +10,7 @@ using BepInEx.Unity.IL2CPP;
 
 namespace NonExpiringTraderRewardsClient
 {
-    [BepInPlugin("com.passass.nonexpiringtraderrewardsclient", "NonExpiringTraderRewardsClient", "2.0.0")]
+    [BepInPlugin("com.passass.nonexpiringtraderrewards", "NonExpiringTraderRewardsClient", "2.0.0")]
     [BepInDependency("com.SPT.core", BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BasePlugin
     {
